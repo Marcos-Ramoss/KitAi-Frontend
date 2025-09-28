@@ -1,0 +1,88 @@
+<!-- Desktop Sidebar -->
+<div class="sidebar-desktop" [class.sidebar-collapsed]="!sidebarVisible && !isMobile">
+  <div class="sidebar-header">
+    <div class="logo-container">
+      <i class="pi pi-book logo-icon"></i>
+      <span class="logo-text" *ngIf="sidebarVisible || !isMobile">KidAI História</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <ul class="nav-list">
+      <li *ngFor="let item of menuItems" class="nav-item">
+        <a 
+          [routerLink]="item.routerLink" 
+          routerLinkActive="active"
+          class="nav-link"
+          [title]="item.label"
+        >
+          <i [class]="item.icon" class="nav-icon"></i>
+          <span class="nav-label" *ngIf="sidebarVisible || !isMobile">{{ item.label }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button 
+      pButton 
+      type="button" 
+      [icon]="sidebarVisible ? 'pi pi-angle-left' : 'pi pi-angle-right'"
+      class="toggle-btn"
+      (click)="toggleSidebar()"
+      *ngIf="!isMobile"
+      [title]="sidebarVisible ? 'Recolher menu' : 'Expandir menu'"
+    ></button>
+  </div>
+</div>
+
+<!-- Mobile Menu Button -->
+<button 
+  pButton 
+  type="button" 
+  icon="pi pi-bars"
+  class="mobile-menu-btn"
+  (click)="toggleSidebar()"
+  *ngIf="isMobile"
+  title="Abrir menu"
+></button>
+
+<!-- Mobile Sidebar Overlay -->
+<div 
+  class="mobile-sidebar-overlay" 
+  [class.visible]="sidebarVisible && isMobile"
+  (click)="toggleSidebar()"
+  *ngIf="isMobile"
+>
+  <div class="mobile-sidebar" (click)="$event.stopPropagation()">
+    <div class="mobile-sidebar-header">
+      <div class="mobile-sidebar-title">
+        <i class="pi pi-book logo-icon"></i>
+        <span class="logo-text">KidAI História</span>
+      </div>
+      <button 
+        pButton 
+        type="button" 
+        icon="pi pi-times"
+        class="close-btn"
+        (click)="toggleSidebar()"
+      ></button>
+    </div>
+
+    <nav class="mobile-sidebar-nav">
+      <ul class="nav-list">
+        <li *ngFor="let item of menuItems" class="nav-item">
+          <a 
+            [routerLink]="item.routerLink" 
+            routerLinkActive="active"
+            class="nav-link"
+            (click)="onMenuItemClick()"
+          >
+            <i [class]="item.icon" class="nav-icon"></i>
+            <span class="nav-label">{{ item.label }}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>

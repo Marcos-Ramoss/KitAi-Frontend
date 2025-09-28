@@ -1,0 +1,743 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "KidAI História Infantil - API",
+    "description": "Sistema de histórias infantis educativas\n\nEsta API fornece endpoints para gerenciar histórias infantis educativas, permitindo busca, filtros e visualização de conteúdo apropriado para diferentes faixas etárias.",
+    "contact": {
+      "name": "Equipe KidAI",
+      "url": "https://kidai.com",
+      "email": "contato@kidai.com"
+    },
+    "license": {
+      "name": "MIT License",
+      "url": "https://opensource.org/licenses/MIT"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8090",
+      "description": "Servidor de Desenvolvimento Local"
+    },
+    {
+      "url": "http://localhost:8090",
+      "description": "Servidor Docker Local"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Histórias",
+      "description": "Operações relacionadas às histórias infantis"
+    }
+  ],
+  "paths": {
+    "/api/historias": {
+      "get": {
+        "tags": [
+          "Histórias"
+        ],
+        "summary": "Buscar todas as histórias",
+        "description": "Retorna todas as histórias ativas com metadados para filtros",
+        "operationId": "buscarTodasHistorias",
+        "responses": {
+          "500": {
+            "description": "Erro interno do servidor",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListaHistoriasDTO"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Histórias encontradas com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListaHistoriasDTO"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Histórias"
+        ],
+        "summary": "Criar nova história",
+        "description": "Cria uma nova história infantil com upload da imagem de capa",
+        "operationId": "criarHistoria",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "query",
+            "description": "Slug único da história",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "a-pequena-sereia"
+          },
+          {
+            "name": "titulo",
+            "in": "query",
+            "description": "Título da história",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "A Pequena Sereia"
+          },
+          {
+            "name": "autor",
+            "in": "query",
+            "description": "Autor da história",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Hans Christian Andersen"
+          },
+          {
+            "name": "licao",
+            "in": "query",
+            "description": "Lição moral da história",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "A importância da coragem"
+          },
+          {
+            "name": "faixaEtaria",
+            "in": "query",
+            "description": "Faixa etária recomendada",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "6-8 anos"
+          },
+          {
+            "name": "descricao",
+            "in": "query",
+            "description": "Descrição da história",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "paginas",
+            "in": "query",
+            "description": "Páginas da história separadas por | (pipe)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Era uma vez uma sereia...|Ela sonhava em andar na terra..."
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "description": "Tags separadas por vírgula",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "aventura,coragem,mar"
+          },
+          {
+            "name": "ativa",
+            "in": "query",
+            "description": "Se a história deve estar ativa",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            },
+            "example": true
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "arquivo"
+                ],
+                "type": "object",
+                "properties": {
+                  "arquivo": {
+                    "type": "string",
+                    "description": "Arquivo de imagem da capa (JPEG, PNG, GIF, WebP - máx 5MB)",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Dados inválidos, arquivo inválido ou slug já existe",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoriaDTO"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erro interno do servidor",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoriaDTO"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "História criada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoriaDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/historias/{slug}": {
+      "get": {
+        "tags": [
+          "Histórias"
+        ],
+        "summary": "Buscar história por slug",
+        "description": "Retorna uma história específica baseada no slug",
+        "operationId": "buscarHistoriaPorSlug",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "description": "Slug único da história",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "História não encontrada",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoriaDTO"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erro interno do servidor",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoriaDTO"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "História encontrada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoriaDTO"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Slug inválido",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoriaDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/historias/{slug}/existe": {
+      "get": {
+        "tags": [
+          "Histórias"
+        ],
+        "summary": "Verificar existência de história",
+        "description": "Verifica se existe uma história ativa com o slug especificado",
+        "operationId": "verificarExistenciaHistoria",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "description": "Slug único da história",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Erro interno do servidor",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Verificação realizada com sucesso",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Slug inválido",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/historias/metadados": {
+      "get": {
+        "tags": [
+          "Histórias"
+        ],
+        "summary": "Buscar metadados das histórias",
+        "description": "Retorna tags e faixas etárias disponíveis para filtros",
+        "operationId": "buscarMetadados",
+        "responses": {
+          "500": {
+            "description": "Erro interno do servidor",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListaHistoriasDTO"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Metadados encontrados com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListaHistoriasDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/historias/destaque": {
+      "get": {
+        "tags": [
+          "Histórias"
+        ],
+        "summary": "Buscar histórias em destaque",
+        "description": "Retorna as 4 histórias mais recentes para exibição em destaque",
+        "operationId": "buscarHistoriasDestaque",
+        "responses": {
+          "500": {
+            "description": "Erro interno do servidor",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HistoriaDTO"
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Histórias em destaque encontradas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoriaDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/historias/buscar": {
+      "get": {
+        "tags": [
+          "Histórias"
+        ],
+        "summary": "Buscar histórias com filtros",
+        "description": "Busca histórias aplicando filtros de termo, faixa etária e tags",
+        "operationId": "buscarHistoriasComFiltros",
+        "parameters": [
+          {
+            "name": "termoBusca",
+            "in": "query",
+            "description": "Termo de busca para título, descrição ou autor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "faixaEtaria",
+            "in": "query",
+            "description": "Faixa etária para filtrar",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "6-8 anos"
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "description": "Lista de tags para filtrar",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "ordenacao",
+            "in": "query",
+            "description": "Tipo de ordenação",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "data_criacao"
+            },
+            "example": "titulo"
+          },
+          {
+            "name": "direcao",
+            "in": "query",
+            "description": "Direção da ordenação",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "desc"
+            },
+            "example": "asc"
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Erro interno do servidor",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HistoriaDTO"
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Busca realizada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoriaDTO"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parâmetros de busca inválidos",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HistoriaDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/historias/busca-rapida": {
+      "get": {
+        "tags": [
+          "Histórias"
+        ],
+        "summary": "Busca rápida por termo",
+        "description": "Realiza busca rápida por termo no título, descrição ou autor",
+        "operationId": "buscarRapido",
+        "parameters": [
+          {
+            "name": "termo",
+            "in": "query",
+            "description": "Termo de busca",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Busca realizada com sucesso",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HistoriaDTO"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Termo de busca inválido",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HistoriaDTO"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erro interno do servidor",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HistoriaDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HistoriaDTO": {
+        "required": [
+          "autor",
+          "descricao",
+          "faixaEtaria",
+          "imagemCapa",
+          "licao",
+          "paginas",
+          "slug",
+          "tags",
+          "titulo"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identificador único da história",
+            "example": "hist-001"
+          },
+          "slug": {
+            "maxLength": 191,
+            "minLength": 0,
+            "type": "string",
+            "description": "Slug único da história para URLs",
+            "example": "a-pequena-sereia"
+          },
+          "titulo": {
+            "maxLength": 255,
+            "minLength": 0,
+            "type": "string",
+            "description": "Título da história",
+            "example": "A Pequena Sereia"
+          },
+          "autor": {
+            "maxLength": 255,
+            "minLength": 0,
+            "type": "string",
+            "description": "Nome do autor da história",
+            "example": "Hans Christian Andersen"
+          },
+          "imagemCapa": {
+            "type": "string",
+            "description": "URL da imagem de capa",
+            "example": "https://exemplo.com/capa.jpg"
+          },
+          "licao": {
+            "type": "string",
+            "description": "Lição moral da história",
+            "example": "A importância da coragem e determinação"
+          },
+          "faixaEtaria": {
+            "type": "string",
+            "description": "Faixa etária recomendada",
+            "example": "6-8 anos"
+          },
+          "descricao": {
+            "type": "string",
+            "description": "Descrição detalhada da história"
+          },
+          "paginas": {
+            "type": "array",
+            "description": "Lista de páginas da história",
+            "items": {
+              "type": "string",
+              "description": "Lista de páginas da história"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "description": "Tags da história",
+            "example": [
+              "aventura",
+              "coragem",
+              "mar"
+            ],
+            "items": {
+              "type": "string",
+              "description": "Tags da história",
+              "example": "[\"aventura\",\"coragem\",\"mar\"]"
+            }
+          },
+          "ativa": {
+            "type": "boolean",
+            "description": "Indica se a história está ativa",
+            "example": true
+          },
+          "criadaEm": {
+            "type": "string",
+            "description": "Data e hora de criação da história",
+            "format": "date-time"
+          },
+          "atualizadaEm": {
+            "type": "string",
+            "description": "Data e hora da última atualização",
+            "format": "date-time"
+          }
+        },
+        "description": "Dados de uma história infantil"
+      },
+      "ListaHistoriasDTO": {
+        "type": "object",
+        "properties": {
+          "historias": {
+            "type": "array",
+            "description": "Lista de histórias",
+            "items": {
+              "$ref": "#/components/schemas/HistoriaDTO"
+            }
+          },
+          "totalHistorias": {
+            "type": "integer",
+            "description": "Total de histórias encontradas",
+            "format": "int64",
+            "example": 25
+          },
+          "tagsDisponiveis": {
+            "type": "array",
+            "description": "Tags disponíveis para filtro",
+            "example": [
+              "aventura",
+              "coragem",
+              "amizade"
+            ],
+            "items": {
+              "type": "string",
+              "description": "Tags disponíveis para filtro",
+              "example": "[\"aventura\",\"coragem\",\"amizade\"]"
+            }
+          },
+          "faixasEtariasDisponiveis": {
+            "type": "array",
+            "description": "Faixas etárias disponíveis",
+            "example": [
+              "3-5 anos",
+              "6-8 anos"
+            ],
+            "items": {
+              "type": "string",
+              "description": "Faixas etárias disponíveis",
+              "example": "[\"3-5 anos\",\"6-8 anos\"]"
+            }
+          },
+          "paginaAtual": {
+            "type": "integer",
+            "description": "Número da página atual",
+            "format": "int32",
+            "example": 1
+          },
+          "tamanhoPagina": {
+            "type": "integer",
+            "description": "Tamanho da página",
+            "format": "int32",
+            "example": 10
+          },
+          "totalPaginas": {
+            "type": "integer",
+            "description": "Total de páginas",
+            "format": "int32",
+            "example": 3
+          },
+          "temProximaPagina": {
+            "type": "boolean",
+            "description": "Indica se há próxima página",
+            "example": true
+          },
+          "temPaginaAnterior": {
+            "type": "boolean",
+            "description": "Indica se há página anterior",
+            "example": false
+          }
+        },
+        "description": "Lista de histórias com metadados para filtros"
+      }
+    }
+  }
+}

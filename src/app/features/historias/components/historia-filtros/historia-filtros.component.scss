@@ -1,0 +1,197 @@
+:host {
+  display: block;
+}
+
+.filtros-card {
+  position: sticky;
+  top: 1rem;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+
+  &__title {
+    color: var(--text-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.filtros-label {
+  color: var(--text-color);
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.field {
+  margin-bottom: 1rem;
+
+  .p-inputtext,
+  .p-select,
+  .p-multiselect {
+    width: 100%;
+    border-radius: 6px;
+    
+    &:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.2rem var(--primary-color-alpha-20);
+    }
+  }
+
+  .p-inputtext {
+    padding: 0.75rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &::placeholder {
+      color: var(--text-color-secondary);
+      font-style: italic;
+    }
+  }
+}
+
+.filtros-actions {
+  border-top: 1px solid var(--surface-border);
+  padding-top: 1rem;
+  margin-top: 1.5rem;
+
+  .p-button {
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+
+    &:not(.p-button-secondary):hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    &.p-button-secondary {
+      background: var(--surface-100);
+      border-color: var(--surface-300);
+      color: var(--text-color);
+
+      &:hover {
+        background: var(--surface-200);
+        border-color: var(--surface-400);
+      }
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 1024px) {
+  .filtros-card {
+    position: static;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .filtros-card {
+    padding: 1rem;
+
+    &__title {
+      font-size: 1.125rem;
+    }
+  }
+
+  .filtros-actions {
+    flex-direction: column;
+
+    .p-button {
+      width: 100%;
+      margin-bottom: 0.5rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .grid .col-6 {
+    width: 100%;
+    padding: 0;
+    margin-bottom: 1rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Dark mode adjustments
+.app-dark {
+  .filtros-card {
+    background: var(--surface-800);
+    border-color: var(--surface-700);
+
+    &__title {
+      color: var(--text-color);
+    }
+  }
+
+  .filtros-label {
+    color: var(--text-color);
+  }
+
+  .filtros-actions {
+    border-top-color: var(--surface-700);
+
+    .p-button.p-button-secondary {
+      background: var(--surface-700);
+      border-color: var(--surface-600);
+      color: var(--text-color);
+
+      &:hover {
+        background: var(--surface-600);
+        border-color: var(--surface-500);
+      }
+    }
+  }
+}
+
+// Custom multiselect styling
+::ng-deep .p-multiselect-panel {
+  .p-multiselect-header {
+    background: var(--surface-50);
+    border-bottom: 1px solid var(--surface-200);
+  }
+
+  .p-multiselect-items {
+    .p-multiselect-item {
+      padding: 0.5rem 1rem;
+      transition: background-color 0.2s;
+
+      &:hover {
+        background: var(--primary-color-alpha-10);
+      }
+
+      &.p-highlight {
+        background: var(--primary-color);
+        color: var(--primary-color-text);
+      }
+    }
+  }
+}
+
+// Custom select styling
+::ng-deep .p-select-panel {
+  border-radius: 6px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+
+  .p-select-items {
+    .p-select-item {
+      padding: 0.5rem 1rem;
+      transition: background-color 0.2s;
+
+      &:hover {
+        background: var(--primary-color-alpha-10);
+      }
+
+      &.p-highlight {
+        background: var(--primary-color);
+        color: var(--primary-color-text);
+      }
+    }
+  }
+}

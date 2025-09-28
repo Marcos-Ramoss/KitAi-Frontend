@@ -1,0 +1,393 @@
+// Variáveis de cores
+:root {
+  --primary-teal: #20b2aa;
+  --primary-teal-light: #48d1cc;
+  --primary-teal-dark: #008b8b;
+  --accent-coral: #ff6b6b;
+  --accent-yellow: #ffd93d;
+  --accent-pink: #ff8cc8;
+  --neutral-white: #ffffff;
+  --neutral-light: #f8f9fa;
+  --neutral-gray: #495057;
+  --neutral-dark: #212529;
+  --text-primary: #212529;
+  --text-secondary: #495057;
+  --shadow-light: rgba(32, 178, 170, 0.1);
+  --shadow-medium: rgba(32, 178, 170, 0.2);
+}
+
+:host {
+  display: block;
+  padding: 2rem;
+  background: linear-gradient(135deg, var(--neutral-light) 0%, var(--neutral-white) 100%);
+  min-height: 100vh;
+}
+
+.criar-historia-container {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  ::ng-deep .p-card {
+    border-radius: 16px;
+    box-shadow: 0 8px 32px var(--shadow-light);
+    border: none;
+  }
+}
+
+.card-header {
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-teal-dark) 100%);
+  color: var(--neutral-white);
+  border-radius: 16px 16px 0 0;
+  margin: -1.5rem -1.5rem 0 -1.5rem;
+
+  .titulo-pagina {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
+    i {
+      color: var(--accent-yellow);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    }
+  }
+
+  .subtitulo-pagina {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin: 0;
+  }
+}
+
+.historia-form {
+  padding: 2rem 0;
+}
+
+.form-section {
+  margin-bottom: 3rem;
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary-teal-light);
+
+    i {
+      color: var(--primary-teal);
+      font-size: 1.25rem;
+    }
+  }
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+// Estilos para inputs
+.form-textarea {
+  border-radius: 8px;
+  border: 2px solid #e9ecef;
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  resize: vertical;
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary-teal);
+    box-shadow: 0 0 0 0.2rem rgba(32, 178, 170, 0.25);
+  }
+
+  &.ng-invalid.ng-touched {
+    border-color: var(--accent-coral);
+    box-shadow: 0 0 0 0.2rem rgba(255, 107, 107, 0.25);
+  }
+}
+
+// Tags display
+.tags-display {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  background: var(--neutral-light);
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+
+  .tag-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--primary-teal);
+    color: var(--neutral-white);
+    padding: 0.25rem 0.75rem;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    font-weight: 500;
+
+    i {
+      cursor: pointer;
+      font-size: 0.75rem;
+      opacity: 0.8;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+::ng-deep {
+  .p-inputtext,
+  .p-select {
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+
+    &:focus,
+    &.p-focus {
+      border-color: var(--primary-teal);
+      box-shadow: 0 0 0 0.2rem rgba(32, 178, 170, 0.25);
+    }
+
+    &.ng-invalid.ng-touched {
+      border-color: var(--accent-coral);
+      box-shadow: 0 0 0 0.2rem rgba(255, 107, 107, 0.25);
+    }
+  }
+
+  .p-select-panel {
+    border-radius: 8px;
+    box-shadow: 0 4px 20px var(--shadow-light);
+  }
+}
+
+// Upload Section
+.upload-section {
+  text-align: center;
+  padding: 2rem;
+  border: 2px dashed #dee2e6;
+  border-radius: 12px;
+  background: var(--neutral-light);
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: var(--primary-teal-light);
+    background: rgba(32, 178, 170, 0.05);
+  }
+
+  ::ng-deep .p-fileupload-choose {
+    background: var(--primary-teal);
+    border-color: var(--primary-teal);
+    border-radius: 8px;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+
+    &:hover {
+      background: var(--primary-teal-dark);
+      border-color: var(--primary-teal-dark);
+    }
+  }
+}
+
+.preview-container {
+  margin-top: 1.5rem;
+
+  .preview-image {
+    max-width: 300px;
+    max-height: 200px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px var(--shadow-light);
+    object-fit: cover;
+  }
+
+  .preview-info {
+    margin-top: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+}
+
+.upload-info {
+  display: block;
+  margin-top: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+// Páginas Section
+.paginas-container {
+  .pagina-item {
+    background: var(--neutral-light);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 4px 20px var(--shadow-light);
+    }
+
+    .pagina-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+
+      .form-label {
+        margin-bottom: 0;
+        color: var(--primary-teal-dark);
+        font-weight: 700;
+      }
+    }
+  }
+
+  .add-page-btn {
+    margin-top: 1rem;
+
+    ::ng-deep .p-button {
+      color: var(--primary-teal);
+      border-color: var(--primary-teal);
+
+      &:hover {
+        background: var(--primary-teal);
+        color: var(--neutral-white);
+      }
+    }
+  }
+}
+
+// Form Actions
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid #e9ecef;
+
+  ::ng-deep .p-button {
+    border-radius: 8px;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+
+    &.p-button-secondary {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: #dee2e6;
+
+      &:hover {
+        background: var(--neutral-light);
+        border-color: var(--text-secondary);
+      }
+    }
+
+    &:not(.p-button-secondary) {
+      background: var(--primary-teal);
+      border-color: var(--primary-teal);
+
+      &:hover:not(:disabled) {
+        background: var(--primary-teal-dark);
+        border-color: var(--primary-teal-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px var(--shadow-medium);
+      }
+    }
+  }
+}
+
+// Error Messages
+.p-error {
+  color: var(--accent-coral);
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+// Messages
+::ng-deep .p-messages {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 1000;
+  max-width: 400px;
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  :host {
+    padding: 1rem;
+  }
+
+  .card-header {
+    padding: 1.5rem;
+    margin: -1rem -1rem 0 -1rem;
+
+    .titulo-pagina {
+      font-size: 2rem;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .subtitulo-pagina {
+      font-size: 1rem;
+    }
+  }
+
+  .historia-form {
+    padding: 1rem 0;
+  }
+
+  .form-section {
+    margin-bottom: 2rem;
+
+    .section-title {
+      font-size: 1.25rem;
+    }
+  }
+
+  .form-actions {
+    flex-direction: column;
+
+    ::ng-deep .p-button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .upload-section {
+    padding: 1.5rem;
+  }
+
+  .paginas-container .pagina-item {
+    padding: 1rem;
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  :root {
+    --neutral-light: #1a1a1a;
+    --neutral-white: #2d2d2d;
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0b0;
+  }
+}

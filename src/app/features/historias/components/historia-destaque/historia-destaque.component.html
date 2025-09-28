@@ -1,0 +1,97 @@
+<div class="card destaque-container">
+  <h2 class="destaque-container__title text-2xl font-bold mb-4">Histórias em Destaque</h2>
+  
+  <!-- Loading State -->
+  <div *ngIf="carregando" class="grid">
+    <div *ngFor="let item of skeletonItems" class="col-12 md:col-6 lg:col-3">
+      <p-card class="destaque-skeleton">
+        <p-skeleton height="200px" class="mb-3"></p-skeleton>
+        <p-skeleton height="1.5rem" class="mb-2"></p-skeleton>
+        <p-skeleton height="1rem" width="60%"></p-skeleton>
+      </p-card>
+    </div>
+  </div>
+
+  <!-- Carousel de Histórias -->
+  <div *ngIf="!carregando && historiasDestaque.length > 0" class="destaque-carousel">
+    <p-carousel 
+      [value]="historiasDestaque" 
+      [numVisible]="3" 
+      [numScroll]="1"
+      [responsiveOptions]="responsiveOptions"
+      [circular]="true"
+      [autoplayInterval]="5000"
+      [showIndicators]="true"
+      [showNavigators]="true"
+    >
+      <ng-template let-historia pTemplate="item">
+        <div class="destaque-item p-2">
+          <p-card class="destaque-card h-full">
+            <ng-template pTemplate="header">
+              <div class="destaque-card__header">
+                <img 
+                  [src]="historia.imagemCapa" 
+                  [alt]="historia.titulo"
+                  class="destaque-card__image w-full h-12rem"
+                  (error)="onImageError($event)"
+                >
+                <div class="destaque-card__badge">
+                  <p-tag value="Destaque" severity="warning" icon="pi pi-star"></p-tag>
+                </div>
+              </div>
+            </ng-template>
+            
+            <div class="destaque-card__content flex flex-column h-full">
+              <h3 class="destaque-card__title text-lg font-bold mb-2 text-900">
+                {{ historia.titulo }}
+              </h3>
+              <p class="destaque-card__author text-600 mb-2 text-sm">
+                Por: {{ historia.autor }}
+              </p>
+              <p class="destaque-card__description text-700 mb-3 flex-grow-1 text-sm">
+                {{ truncateText(historia.descricao, 100) }}
+              </p>
+              
+              <div class="destaque-card__tags flex flex-wrap gap-1 mb-3">
+                <p-tag 
+                  *ngFor="let tag of getTagsSlice(historia.tags)" 
+                  [value]="tag"
+                  severity="info"
+                  class="text-xs"
+                ></p-tag>
+              </div>
+              
+              <div class="destaque-card__footer flex justify-content-between align-items-center">
+                <span class="text-xs text-600">{{ historia.faixaEtaria }}</span>
+                <p-button 
+                  label="Ler"
+                  icon="pi pi-book"
+                  [routerLink]="['/historias', historia.slug]"
+                  size="small"
+                ></p-button>
+              </div>
+            </div>
+          </p-card>
+        </div>
+      </ng-template>
+    </p-carousel>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!carregando && historiasDestaque.length === 0" class="destaque-empty text-center py-4">
+    <i class="pi pi-book text-4xl text-400 mb-3"></i>
+    <p class="text-600">Nenhuma história em destaque no momento.</p>
+  </div>
+
+  <!-- Ver Todas as Histórias -->
+  <div class="destaque-actions text-center mt-4">
+    <p-button 
+      label="Ver Todas as Histórias"
+      icon="pi pi-arrow-right"
+      iconPos="right"
+      routerLink="/historias"
+      severity="secondary"
+      size="large"
+    ></p-button>
+  </div>
+</div>

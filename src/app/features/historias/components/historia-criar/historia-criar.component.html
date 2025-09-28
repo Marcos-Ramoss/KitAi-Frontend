@@ -1,0 +1,248 @@
+<div class="criar-historia-container">
+  <p-card>
+    <ng-template pTemplate="header">
+      <div class="card-header">
+        <h2 class="titulo-pagina">
+          <i class="pi pi-plus-circle"></i>
+          Criar Nova História
+        </h2>
+        <p class="subtitulo-pagina">
+          Adicione uma nova história educativa para as crianças
+        </p>
+      </div>
+    </ng-template>
+
+    <form [formGroup]="historiaForm" (ngSubmit)="onSubmit()" class="historia-form">
+      
+      <!-- Informações Básicas -->
+      <div class="form-section">
+        <h3 class="section-title">
+          <i class="pi pi-info-circle"></i>
+          Informações Básicas
+        </h3>
+
+        <div class="grid">
+          <div class="col-12 md:col-6">
+            <label for="titulo" class="form-label">Título *</label>
+            <input 
+              pInputText 
+              id="titulo"
+              formControlName="titulo"
+              placeholder="Digite o título da história"
+              [class.ng-invalid]="tituloInvalido"
+              class="w-full"
+            />
+            <small *ngIf="tituloInvalido" class="p-error">
+              Título é obrigatório (máx. 255 caracteres)
+            </small>
+          </div>
+
+          <div class="col-12 md:col-6">
+            <label for="slug" class="form-label">Slug *</label>
+            <input 
+              pInputText 
+              id="slug"
+              formControlName="slug"
+              placeholder="slug-da-historia"
+              [class.ng-invalid]="slugInvalido"
+              class="w-full"
+            />
+            <small *ngIf="slugInvalido" class="p-error">
+              Slug é obrigatório (máx. 191 caracteres)
+            </small>
+          </div>
+
+          <div class="col-12 md:col-6">
+            <label for="autor" class="form-label">Autor *</label>
+            <input 
+              pInputText 
+              id="autor"
+              formControlName="autor"
+              placeholder="Nome do autor"
+              [class.ng-invalid]="autorInvalido"
+              class="w-full"
+            />
+            <small *ngIf="autorInvalido" class="p-error">
+              Autor é obrigatório (máx. 255 caracteres)
+            </small>
+          </div>
+
+          <div class="col-12 md:col-6">
+            <label for="faixaEtaria" class="form-label">Faixa Etária *</label>
+            <p-select
+              id="faixaEtaria"
+              formControlName="faixaEtaria"
+              [options]="faixasEtariasOpcoes"
+              optionLabel="label"
+              optionValue="value"
+              placeholder="Selecione a faixa etária"
+              [class.ng-invalid]="faixaEtariaInvalida"
+              class="w-full"
+            ></p-select>
+            <small *ngIf="faixaEtariaInvalida" class="p-error">
+              Faixa etária é obrigatória
+            </small>
+          </div>
+
+          <div class="col-12">
+            <label for="descricao" class="form-label">Descrição *</label>
+            <textarea 
+              id="descricao"
+              formControlName="descricao"
+              placeholder="Descreva a história..."
+              rows="4"
+              [class.ng-invalid]="descricaoInvalida"
+              class="w-full form-textarea"
+            ></textarea>
+            <small *ngIf="descricaoInvalida" class="p-error">
+              Descrição é obrigatória
+            </small>
+          </div>
+
+          <div class="col-12">
+            <label for="licao" class="form-label">Lição Moral *</label>
+            <textarea 
+              id="licao"
+              formControlName="licao"
+              placeholder="Qual é a lição moral da história?"
+              rows="3"
+              [class.ng-invalid]="licaoInvalida"
+              class="w-full form-textarea"
+            ></textarea>
+            <small *ngIf="licaoInvalida" class="p-error">
+              Lição moral é obrigatória
+            </small>
+          </div>
+
+          <div class="col-12">
+            <label for="tags" class="form-label">Tags *</label>
+            <input 
+              pInputText
+              id="tags"
+              formControlName="tagsInput"
+              placeholder="Digite as tags separadas por vírgula (ex: aventura, coragem, amizade)"
+              [class.ng-invalid]="tagsInvalidas"
+              class="w-full"
+              (blur)="processarTags($event)"
+            />
+            <div *ngIf="tagsProcessadas.length > 0" class="tags-display">
+              <span *ngFor="let tag of tagsProcessadas" class="tag-item">
+                {{ tag }}
+                <i class="pi pi-times" (click)="removerTag(tag)"></i>
+              </span>
+            </div>
+            <small *ngIf="tagsInvalidas" class="p-error">
+              Adicione pelo menos uma tag
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <p-divider></p-divider>
+
+      <!-- Upload de Imagem -->
+      <div class="form-section">
+        <h3 class="section-title">
+          <i class="pi pi-image"></i>
+          Imagem de Capa
+        </h3>
+
+        <div class="upload-section">
+          <p-fileUpload
+            mode="basic"
+            chooseLabel="Selecionar Imagem"
+            accept="image/*"
+            maxFileSize="5242880"
+            (onSelect)="onFileSelect($event)"
+            [auto]="false"
+            chooseIcon="pi pi-upload"
+          ></p-fileUpload>
+
+          <div *ngIf="previewImagem" class="preview-container">
+            <img [src]="previewImagem" alt="Preview da imagem" class="preview-image" />
+            <p class="preview-info">Preview da imagem selecionada</p>
+          </div>
+
+          <small class="upload-info">
+            Formatos aceitos: JPEG, PNG, GIF, WebP. Tamanho máximo: 5MB
+          </small>
+        </div>
+      </div>
+
+      <p-divider></p-divider>
+
+      <!-- Páginas da História -->
+      <div class="form-section">
+        <h3 class="section-title">
+          <i class="pi pi-book"></i>
+          Páginas da História
+        </h3>
+
+        <div formArrayName="paginas" class="paginas-container">
+          <div 
+            *ngFor="let pagina of paginas.controls; let i = index" 
+            class="pagina-item"
+          >
+            <div class="pagina-header">
+              <label class="form-label">Página {{ i + 1 }} *</label>
+              <p-button 
+                *ngIf="paginas.length > 1"
+                icon="pi pi-trash"
+                severity="danger"
+                size="small"
+                (onClick)="removerPagina(i)"
+                [text]="true"
+                title="Remover página"
+              ></p-button>
+            </div>
+            
+            <textarea 
+              [formControlName]="i"
+              placeholder="Escreva o conteúdo desta página..."
+              rows="4"
+              [class.ng-invalid]="paginaInvalida(i)"
+              class="w-full form-textarea"
+            ></textarea>
+            
+            <small *ngIf="paginaInvalida(i)" class="p-error">
+              Conteúdo da página é obrigatório (mín. 10 caracteres)
+            </small>
+          </div>
+
+          <p-button 
+            label="Adicionar Página"
+            icon="pi pi-plus"
+            severity="secondary"
+            (onClick)="adicionarPagina()"
+            [text]="true"
+            class="add-page-btn"
+          ></p-button>
+        </div>
+      </div>
+
+      <p-divider></p-divider>
+
+      <!-- Botões de Ação -->
+      <div class="form-actions">
+        <p-button 
+          label="Cancelar"
+          icon="pi pi-times"
+          severity="secondary"
+          (onClick)="cancelar()"
+          [disabled]="carregando"
+        ></p-button>
+
+        <p-button 
+          label="Criar História"
+          icon="pi pi-check"
+          type="submit"
+          [loading]="carregando"
+          [disabled]="historiaForm.invalid || !arquivoSelecionado"
+        ></p-button>
+      </div>
+    </form>
+  </p-card>
+</div>
+
+<!-- Toast para feedback -->
+<p-toast></p-toast>

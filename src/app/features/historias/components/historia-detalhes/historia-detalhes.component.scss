@@ -1,0 +1,135 @@
+:host {
+  display: block;
+}
+
+.historia-header {
+  border-bottom: 1px solid var(--surface-border);
+  padding-bottom: 1rem;
+}
+
+.historia-capa {
+  &__image {
+    max-height: 400px;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 8px;
+  }
+}
+
+.historia-info {
+  &__title {
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  &__author {
+    color: var(--text-color-secondary);
+    font-style: italic;
+  }
+
+  &__tags {
+    margin-bottom: 1.5rem;
+  }
+
+  &__metadata {
+    background: var(--surface-50);
+    padding: 1rem;
+    border-radius: 6px;
+    border-left: 4px solid var(--primary-color);
+  }
+
+  &__licao,
+  &__descricao {
+    p {
+      margin-top: 0.5rem;
+      line-height: 1.6;
+    }
+  }
+}
+
+.historia-conteudo {
+  &__header {
+    border-bottom: 1px solid var(--surface-border);
+    padding-bottom: 1rem;
+  }
+}
+
+.historia-navegacao {
+  .p-button {
+    min-width: 2.5rem;
+  }
+}
+
+.historia-pagina {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--surface-0) 0%, var(--surface-50) 100%);
+
+  &__texto {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: justify;
+    font-family: 'Georgia', serif;
+  }
+}
+
+.historia-navegacao-bottom {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--surface-border);
+}
+
+.line-height-3 {
+  line-height: 1.8;
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .historia-info {
+    &__title {
+      font-size: 2rem;
+    }
+
+    &__metadata {
+      padding: 0.75rem;
+    }
+  }
+
+  .historia-pagina {
+    &__texto {
+      padding: 1rem;
+      font-size: 1rem;
+    }
+  }
+
+  .historia-navegacao {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: stretch;
+
+    span {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .p-button {
+      width: 100%;
+    }
+  }
+}
+
+// Dark mode adjustments
+.app-dark {
+  .historia-info {
+    &__metadata {
+      background: var(--surface-800);
+    }
+  }
+
+  .historia-pagina {
+    background: linear-gradient(135deg, var(--surface-900) 0%, var(--surface-800) 100%);
+  }
+}

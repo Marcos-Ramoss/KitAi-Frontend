@@ -1,0 +1,101 @@
+<div class="card filtros-card">
+  <h3 class="filtros-card__title text-xl font-bold mb-4">Filtros de Busca</h3>
+  
+  <!-- Termo de Busca -->
+  <div class="field mb-4">
+    <label for="termoBusca" class="filtros-label block text-900 font-medium mb-2">
+      Buscar por título, autor ou descrição
+    </label>
+    <input 
+      id="termoBusca"
+      type="text" 
+      pInputText 
+      [(ngModel)]="termoBusca"
+      placeholder="Digite sua busca..."
+      class="w-full"
+      (keyup.enter)="onEnterPressed()"
+    >
+  </div>
+
+  <!-- Faixa Etária -->
+  <div class="field mb-4">
+    <label for="faixaEtaria" class="filtros-label block text-900 font-medium mb-2">
+      Faixa Etária
+    </label>
+    <p-select
+      id="faixaEtaria"
+      [(ngModel)]="faixaEtariaSelecionada"
+      [options]="faixasEtariasOptions"
+      placeholder="Selecione a faixa etária"
+      class="w-full"
+      [showClear]="true"
+      optionLabel="label"
+      optionValue="value"
+    ></p-select>
+  </div>
+
+  <!-- Tags -->
+  <div class="field mb-4">
+    <label for="tags" class="filtros-label block text-900 font-medium mb-2">
+      Tags
+    </label>
+    <p-multiSelect
+      id="tags"
+      [(ngModel)]="tagsSelecionadas"
+      [options]="tagsOptions"
+      placeholder="Selecione as tags"
+      class="w-full"
+      [showClear]="true"
+      [maxSelectedLabels]="3"
+      selectedItemsLabel="{0} tags selecionadas"
+      optionLabel="label"
+      optionValue="value"
+    ></p-multiSelect>
+  </div>
+
+  <!-- Ordenação -->
+  <div class="grid mb-4">
+    <div class="col-6">
+      <label for="ordenacao" class="filtros-label block text-900 font-medium mb-2">
+        Ordenar por
+      </label>
+      <p-select
+        id="ordenacao"
+        [(ngModel)]="ordenacaoSelecionada"
+        [options]="ordenacaoOptions"
+        class="w-full"
+        optionLabel="label"
+        optionValue="value"
+      ></p-select>
+    </div>
+    <div class="col-6">
+      <label for="direcao" class="filtros-label block text-900 font-medium mb-2">
+        Direção
+      </label>
+      <p-select
+        id="direcao"
+        [(ngModel)]="direcaoSelecionada"
+        [options]="direcaoOptions"
+        class="w-full"
+        optionLabel="label"
+        optionValue="value"
+      ></p-select>
+    </div>
+  </div>
+
+  <!-- Botões -->
+  <div class="filtros-actions flex gap-2 mt-4">
+    <p-button 
+      label="Aplicar Filtros"
+      icon="pi pi-search"
+      (click)="aplicarFiltros()"
+      class="flex-1"
+    ></p-button>
+    <p-button 
+      label="Limpar"
+      icon="pi pi-times"
+      severity="secondary"
+      (click)="limparFiltros()"
+    ></p-button>
+  </div>
+</div>

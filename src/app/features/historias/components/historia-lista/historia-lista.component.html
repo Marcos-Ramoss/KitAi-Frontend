@@ -1,0 +1,76 @@
+<div class="historias-container">
+  <div class="historias-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h2 class="section-title">Histórias Infantis</h2>
+        <p class="section-subtitle">Descubra histórias educativas e divertidas para todas as idades</p>
+      </div>
+      <div class="header-actions">
+        <p-button 
+          label="Nova História"
+          icon="pi pi-plus"
+          routerLink="/historias/criar"
+          severity="success"
+          size="large"
+        ></p-button>
+      </div>
+    </div>
+  </div>
+      
+  <!-- Loading State -->
+  <div *ngIf="carregando" class="historias-grid">
+    <div *ngFor="let item of [1,2,3,4,5,6]" class="historia-card-skeleton">
+      <p-skeleton height="200px" class="mb-3"></p-skeleton>
+      <p-skeleton height="1.5rem" class="mb-2"></p-skeleton>
+      <p-skeleton height="1rem" width="60%"></p-skeleton>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!carregando && historias.length === 0" class="empty-state">
+    <div class="empty-icon">📚</div>
+    <h3>Nenhuma história encontrada</h3>
+    <p>Tente ajustar os filtros ou explore outras categorias</p>
+  </div>
+
+  <!-- História Cards -->
+  <div *ngIf="!carregando && historias.length > 0" class="historias-grid">
+    <div *ngFor="let historia of historias" class="historia-card-wrapper">
+      <p-card class="historia-card">
+            <ng-template pTemplate="header">
+              <img 
+                [src]="historia.imagemCapa" 
+                [alt]="historia.titulo"
+                class="historia-card__image w-full h-12rem"
+                (error)="onImageError($event)"
+              >
+            </ng-template>
+            
+            <div class="flex flex-column h-full">
+              <h3 class="historia-card__title text-xl font-bold mb-2 text-900">{{ historia.titulo }}</h3>
+              <p class="historia-card__author text-600 mb-2">Por: {{ historia.autor }}</p>
+              <p class="historia-card__description text-700 mb-3 flex-grow-1">{{ historia.descricao | slice:0:150 }}...</p>
+              
+              <div class="historia-card__tags flex flex-wrap gap-1 mb-3">
+                <p-tag 
+                  *ngFor="let tag of getTagsSlice(historia.tags)" 
+                  [value]="tag"
+                  severity="info"
+                  class="text-xs"
+                ></p-tag>
+              </div>
+              
+              <div class="historia-card__footer flex justify-content-between align-items-center">
+                <span class="text-sm text-600">{{ historia.faixaEtaria }}</span>
+                <p-button 
+                  label="Ler História"
+                  icon="pi pi-book"
+                  [routerLink]="['/historias', historia.slug]"
+                  size="small"
+                ></p-button>
+              </div>
+            </div>
+          </p-card>
+        </div>
+    </div>
+</div>
