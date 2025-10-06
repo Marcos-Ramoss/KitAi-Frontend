@@ -199,46 +199,236 @@ body {
   min-height: calc(100vh - 4rem);
 }
 
+// Mobile Menu Button
+.mobile-menu-btn {
+  display: none;
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1001;
+  background: var(--primary-teal);
+  border: none;
+  color: var(--neutral-white);
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--shadow-medium);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.2rem;
+
+  &:hover {
+    background: var(--primary-teal-dark);
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:focus {
+    outline: 2px solid var(--accent-yellow);
+    outline-offset: 2px;
+  }
+}
+
+// Mobile Overlay
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+
+  &.active {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+// Mobile Close Button
+.mobile-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: var(--neutral-white);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-size: 1.1rem;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+  }
+
+  &:focus {
+    outline: 2px solid var(--accent-yellow);
+    outline-offset: 2px;
+  }
+}
+
 // Responsive Design
 @media (max-width: 768px) {
-  .sidebar {
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-    
-    &.mobile-open {
-      transform: translateX(0);
+  .app-layout {
+    &.mobile-view {
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        
+        &.mobile-open {
+          transform: translateX(0);
+        }
+      }
+
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      // Efeito de deslize do conteúdo quando sidebar abre
+      &.sidebar-open .main-content {
+        transform: translateX(0);
+      }
     }
   }
 
-  .main-content {
-    margin-left: 0;
+  .mobile-menu-btn {
+    display: flex;
+    animation: pulse 2s infinite;
+  }
+
+  .mobile-overlay {
+    display: block;
+    backdrop-filter: blur(4px);
+  }
+
+  .sidebar {
+    width: 280px;
+    box-shadow: 4px 0 20px var(--shadow-medium);
+    z-index: 1000;
   }
 
   .content-wrapper {
     padding: 1rem;
+    padding-top: 4rem; // Espaço para o botão mobile
   }
 
-  // Mobile menu button (pode ser adicionado depois)
-  .mobile-menu-btn {
-    position: fixed;
-    top: 1rem;
-    left: 1rem;
-    z-index: 1001;
-    background: var(--primary-teal);
-    border: none;
-    color: var(--neutral-white);
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px var(--shadow-medium);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+  // Ajustes para o header no mobile
+  .sidebar-header {
+    padding: 1.5rem 1rem;
+    position: relative;
+  }
 
-    &:hover {
-      background: var(--primary-teal-dark);
+  // Melhorar acessibilidade no mobile
+  .nav-menu {
+    li {
+      a {
+        padding: 1.25rem 1.5rem;
+        font-size: 1.1rem;
+        touch-action: manipulation;
+        min-height: 48px; // Touch target mínimo
+        display: flex;
+        align-items: center;
+        
+        &:active {
+          background: rgba(255, 255, 255, 0.2);
+          transform: scale(0.98);
+        }
+
+        // Feedback visual para swipe
+        &:focus {
+          outline: 2px solid var(--accent-yellow);
+          outline-offset: 2px;
+        }
+      }
     }
+  }
+
+  // Indicador visual de swipe
+  .main-content::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--primary-teal);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 998;
+  }
+
+  .app-layout.sidebar-open .main-content::before {
+    opacity: 1;
+  }
+}
+
+// Animação de pulse para o botão mobile
+@keyframes pulse {
+  0% {
+    box-shadow: 0 4px 12px var(--shadow-medium);
+  }
+  50% {
+    box-shadow: 0 4px 20px var(--shadow-medium), 0 0 0 8px rgba(32, 178, 170, 0.1);
+  }
+  100% {
+    box-shadow: 0 4px 12px var(--shadow-medium);
+  }
+}
+
+// Melhorar transições para gestos
+@media (max-width: 768px) {
+  .sidebar {
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .main-content {
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+}
+
+// Tablet adjustments
+@media (min-width: 769px) and (max-width: 1024px) {
+  .sidebar {
+    width: 260px;
+  }
+
+  .main-content {
+    margin-left: 260px;
+  }
+
+  .content-wrapper {
+    padding: 1.5rem;
+  }
+}
+
+// Desktop large screens
+@media (min-width: 1200px) {
+  .sidebar {
+    width: 300px;
+  }
+
+  .main-content {
+    margin-left: 300px;
   }
 }
 
